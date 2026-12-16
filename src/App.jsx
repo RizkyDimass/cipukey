@@ -25,8 +25,10 @@ export default function App() {
   });
   const [loading, setLoading] = useState(true);
   const [splashDone, setSplashDone] = useState(() => isAdminPath());
+  const [dbError, setDbError] = useState('');
 
   const loadAll = useCallback(async () => {
+    setDbError('');
     try {
       const [prods, ords, sett] = await Promise.all([
         getProducts(),
@@ -36,6 +38,8 @@ export default function App() {
       setProducts(prods);
       setOrders(ords);
       setSettings(sett);
+    } catch (err) {
+      setDbError(err?.message || 'Gagal terhubung ke database.');
     } finally {
       setLoading(false);
     }
@@ -63,6 +67,8 @@ export default function App() {
         setProducts(prods);
         setOrders(ords);
         setSettings(sett);
+      } catch (err) {
+        if (active) setDbError(err?.message || 'Gagal terhubung ke database.');
       } finally {
         if (active) {
           setLoading(false);
@@ -196,6 +202,7 @@ export default function App() {
           products={products}
           orders={orders}
           settings={settings}
+          dbError={dbError}
           onRefresh={loadAll}
         />
       )}

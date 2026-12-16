@@ -25,6 +25,7 @@ import {
   verifyAdminPassword,
 } from '../lib/store';
 import { compressImageFile } from '../lib/image';
+import { isSupabaseConfigured } from '../lib/supabase';
 
 const SESSION_KEY = 'cipukey_admin_auth';
 const ATTEMPT_KEY = 'cipukey_admin_attempts';
@@ -54,6 +55,7 @@ export default function AdminDashboard({
   products,
   orders,
   settings,
+  dbError,
   onRefresh,
 }) {
   const [unlocked, setUnlocked] = useState(
@@ -68,6 +70,7 @@ export default function AdminDashboard({
   const [editingId, setEditingId] = useState(null);
   const [productForm, setProductForm] = useState(EMPTY_PRODUCT_FORM);
   const [imageError, setImageError] = useState('');
+  const [productSaveError, setProductSaveError] = useState('');
   const [savingProduct, setSavingProduct] = useState(false);
 
   // Pengaturan QRIS & Bank
@@ -186,12 +189,14 @@ export default function AdminDashboard({
     setEditingId(null);
     setProductForm(EMPTY_PRODUCT_FORM);
     setImageError('');
+    setProductSaveError('');
   }
 
   async function handleSaveProduct(e) {
     e.preventDefault();
     if (!productForm.name.trim() || !productForm.price) return;
     setSavingProduct(true);
+    setProductSaveError('');
     try {
       const payload = {
         name: productForm.name.trim(),
@@ -208,6 +213,10 @@ export default function AdminDashboard({
       }
       cancelEditProduct();
       onRefresh();
+    } catch (err) {
+      setProductSaveError(
+        err?.message || 'Gagal menyimpan produk ke database.'
+      );
     } finally {
       setSavingProduct(false);
     }
@@ -368,6 +377,43 @@ export default function AdminDashboard({
           </button>
         </div>
       </div>
+
+      {/* Status Koneksi Database */}
+      {dbError ? (
+        <div
+          style={{
+            background: '#fee2e2',
+            color: '#991b1b',
+            border: '1px solid #fecaca',
+            padding: '12px 16px',
+            borderRadius: 12,
+            fontSize: 13,
+            fontWeight: 700,
+            marginBottom: 18,
+          }}
+        >
+          Error koneksi Supabase: {dbError} — Pastikan file{' '}
+          <code>supabase/schema.sql</code> sudah dijalankan di SQL Editor Supabase.
+        </div>
+      ) : !isSupabaseConfigured ? (
+        <div
+          style={{
+            background: '#fef3c7',
+            color: '#92400e',
+            border: '1px solid #fde68a',
+            padding: '12px 16px',
+            borderRadius: 12,
+            fontSize: 13,
+            fontWeight: 700,
+            marginBottom: 18,
+          }}
+        >
+          Mode Lokal aktif (data hanya tersimpan di browser ini, belum masuk ke
+          Supabase). Tambahkan <code>VITE_SUPABASE_URL</code> dan{' '}
+          <code>VITE_SUPABASE_ANON_KEY</code> lalu redeploy agar tersimpan ke
+          Supabase.
+        </div>
+      ) : null}
 
       {/* Ringkasan */}
       <div className="stats-grid">
@@ -632,6 +678,8 @@ export default function AdminDashboard({
                 />
               </div>
 
+              {productSaveError && <p className="error-text">{productSaveError}</p>}
+
               <button
                 type="submit"
                 className="btn-primary"
@@ -787,6 +835,8 @@ export default function AdminDashboard({
                 </p>
               )}
 
+              {productSaveError && <p className="error-text">{productSaveError}</p>}
+
               <button
                 type="submit"
                 className="btn-primary"
@@ -856,6 +906,8 @@ export default function AdminDashboard({
                   {passwordSuccess}
                 </p>
               )}
+
+              {productSaveError && <p className="error-text">{productSaveError}</p>}
 
               <button
                 type="submit"
