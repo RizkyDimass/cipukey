@@ -115,7 +115,21 @@ export async function getStoreSettings() {
       .select('*')
       .eq('id', 1)
       .single();
-    if (!error && data) return data;
+    if (!error && data) {
+      const needsStoreFix = data.store_name === 'Cipuk Kekey';
+      const needsWaFix =
+        !data.whatsapp_number || data.whatsapp_number === '6281234567890';
+      if (needsStoreFix || needsWaFix) {
+        const patch = {
+          ...(needsStoreFix ? { store_name: 'Cipukey' } : {}),
+          ...(needsWaFix ? { whatsapp_number: '6283184445390' } : {}),
+        };
+        // Sinkronkan nilai lama di Supabase secara otomatis
+        supabase.from('store_settings').update(patch).eq('id', 1).then(() => {});
+        return { ...DEFAULT_SETTINGS, ...data, ...patch };
+      }
+      return { ...DEFAULT_SETTINGS, ...data };
+    }
   }
   const local = readLocal(STORAGE_KEYS.SETTINGS, DEFAULT_SETTINGS);
   const needsStoreMigration = local.store_name === 'Cipuk Kekey';
