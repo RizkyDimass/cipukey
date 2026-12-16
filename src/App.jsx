@@ -20,7 +20,7 @@ export default function App() {
     store_name: 'Cipukey',
     qris_image_url: '/qris-dummy.svg',
     bank_info: 'BCA 1234567890 a.n. Cipukey',
-    whatsapp_number: '6281234567890',
+    whatsapp_number: '6283184445390',
     admin_password_hash: '',
   });
   const [loading, setLoading] = useState(true);

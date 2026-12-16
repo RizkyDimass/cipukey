@@ -36,12 +36,12 @@ create table if not exists public.store_settings (
   store_name text default 'Cipukey',
   qris_image_url text default '/qris-dummy.svg',
   bank_info text default 'BCA 1234567890 a.n. Cipukey',
-  whatsapp_number text default '6281234567890',
+  whatsapp_number text default '6283184445390',
   admin_password_hash text default ''
 );
 
 insert into public.store_settings (id, is_open, store_name, qris_image_url, bank_info, whatsapp_number, admin_password_hash)
-values (1, true, 'Cipukey', '/qris-dummy.svg', 'BCA 1234567890 a.n. Cipukey', '6281234567890', '')
+values (1, true, 'Cipukey', '/qris-dummy.svg', 'BCA 1234567890 a.n. Cipukey', '6283184445390', '')
 on conflict (id) do nothing;
 
 -- Data awal produk dummy

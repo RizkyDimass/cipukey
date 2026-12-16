@@ -76,7 +76,7 @@ export default function AdminDashboard({
   );
   const [bankInfo, setBankInfo] = useState(settings.bank_info || '');
   const [whatsappNumber, setWhatsappNumber] = useState(
-    settings.whatsapp_number || '6281234567890'
+    settings.whatsapp_number || '6283184445390'
   );
   const [storeName, setStoreName] = useState(settings.store_name || 'Cipukey');
   const [savingSettings, setSavingSettings] = useState(false);

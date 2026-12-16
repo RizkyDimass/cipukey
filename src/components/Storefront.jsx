@@ -21,7 +21,7 @@ function formatRupiah(num) {
 
 function normalizeWhatsApp(raw) {
   const digits = String(raw || '').replace(/\D/g, '');
-  if (!digits) return '6281234567890';
+  if (!digits) return '6283184445390';
   if (digits.startsWith('0')) return `62${digits.slice(1)}`;
   if (digits.startsWith('8')) return `62${digits}`;
   return digits;

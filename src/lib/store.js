@@ -26,7 +26,7 @@ const DEFAULT_SETTINGS = {
   store_name: 'Cipukey',
   qris_image_url: '/qris-dummy.svg',
   bank_info: 'BCA 1234567890 a.n. Cipukey',
-  whatsapp_number: '6281234567890',
+  whatsapp_number: '6283184445390',
   admin_password_hash: '',
 };
 
@@ -118,11 +118,14 @@ export async function getStoreSettings() {
     if (!error && data) return data;
   }
   const local = readLocal(STORAGE_KEYS.SETTINGS, DEFAULT_SETTINGS);
-  if (local.store_name === 'Cipuk Kekey') {
+  const needsStoreMigration = local.store_name === 'Cipuk Kekey';
+  const needsWaMigration = local.whatsapp_number === '6281234567890';
+  if (needsStoreMigration || needsWaMigration) {
     const migrated = {
       ...DEFAULT_SETTINGS,
       ...local,
-      store_name: 'Cipukey',
+      store_name: needsStoreMigration ? 'Cipukey' : local.store_name,
+      whatsapp_number: needsWaMigration ? '6283184445390' : local.whatsapp_number,
     };
     writeLocal(STORAGE_KEYS.SETTINGS, migrated);
     return migrated;
