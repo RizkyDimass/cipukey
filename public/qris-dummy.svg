@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 340" fill="none">
+  <rect width="280" height="340" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+  <rect width="280" height="52" rx="16" fill="#D91E2A"/>
+  <rect y="36" width="280" height="16" fill="#D91E2A"/>
+  <text x="140" y="33" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="800" font-size="18" letter-spacing="1">QRIS PEMBAYARAN</text>
+  <text x="140" y="78" text-anchor="middle" fill="#111827" font-family="sans-serif" font-weight="700" font-size="14">CIPUKEY</text>
+  <text x="140" y="96" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="11">NMID: ID1020304050607 (Dummy)</text>
+  <!-- QR Code Pattern -->
+  <g transform="translate(50, 112)">
+    <rect width="180" height="180" rx="8" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>
+    <!-- Top-left finder -->
+    <rect x="14" y="14" width="42" height="42" fill="#111827"/>
+    <rect x="20" y="20" width="30" height="30" fill="#FFFFFF"/>
+    <rect x="26" y="26" width="18" height="18" fill="#111827"/>
+    <!-- Top-right finder -->
+    <rect x="124" y="14" width="42" height="42" fill="#111827"/>
+    <rect x="130" y="20" width="30" height="30" fill="#FFFFFF"/>
+    <rect x="136" y="26" width="18" height="18" fill="#111827"/>
+    <!-- Bottom-left finder -->
+    <rect x="14" y="124" width="42" height="42" fill="#111827"/>
+    <rect x="20" y="130" width="30" height="30" fill="#FFFFFF"/>
+    <rect x="26" y="136" width="18" height="18" fill="#111827"/>
+    <!-- Data modules -->
+    <rect x="68" y="14" width="12" height="12" fill="#111827"/>
+    <rect x="92" y="14" width="12" height="12" fill="#111827"/>
+    <rect x="80" y="28" width="12" height="12" fill="#111827"/>
+    <rect x="68" y="44" width="24" height="12" fill="#111827"/>
+    <rect x="14" y="68" width="12" height="24" fill="#111827"/>
+    <rect x="38" y="68" width="18" height="12" fill="#111827"/>
+    <rect x="68" y="68" width="44" height="44" rx="6" fill="#D91E2A"/>
+    <text x="90" y="95" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="800" font-size="11">QRIS</text>
+    <rect x="124" y="68" width="12" height="24" fill="#111827"/>
+    <rect x="148" y="68" width="18" height="12" fill="#111827"/>
+    <rect x="14" y="102" width="32" height="12" fill="#111827"/>
+    <rect x="124" y="102" width="42" height="12" fill="#111827"/>
+    <rect x="68" y="124" width="18" height="12" fill="#111827"/>
+    <rect x="98" y="124" width="14" height="24" fill="#111827"/>
+    <rect x="124" y="124" width="18" height="18" fill="#111827"/>
+    <rect x="154" y="124" width="12" height="42" fill="#111827"/>
+    <rect x="68" y="150" width="24" height="16" fill="#111827"/>
+    <rect x="110" y="154" width="32" height="12" fill="#111827"/>
+  </g>
+  <text x="140" y="318" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="11">Scan via GoPay, OVO, DANA, ShopeePay, atau m-Banking</text>
+</svg>

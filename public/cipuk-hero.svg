@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" rx="24" fill="#FFF7E6"/>
+  <circle cx="200" cy="155" r="108" fill="#FFFFFF" stroke="#F0E0C0" stroke-width="4"/>
+  <circle cx="200" cy="155" r="90" fill="#FFFDF9" stroke="#F7EBD2" stroke-width="2"/>
+  <!-- Cipuk crispy pieces -->
+  <g transform="translate(118, 95)">
+    <rect x="10" y="25" width="70" height="44" rx="14" transform="rotate(-12 10 25)" fill="#F5B041" stroke="#D68910" stroke-width="3"/>
+    <rect x="65" y="10" width="72" height="46" rx="14" transform="rotate(8 65 10)" fill="#F8C471" stroke="#D68910" stroke-width="3"/>
+    <rect x="30" y="65" width="76" height="46" rx="14" transform="rotate(4 30 65)" fill="#F39C12" stroke="#B9770E" stroke-width="3"/>
+    <rect x="85" y="55" width="68" height="42" rx="13" transform="rotate(-8 85 55)" fill="#F5B041" stroke="#D68910" stroke-width="3"/>
+    <!-- Crispy texture dots -->
+    <circle cx="38" cy="40" r="3" fill="#B9770E"/>
+    <circle cx="55" cy="34" r="2.5" fill="#B9770E"/>
+    <circle cx="95" cy="32" r="3" fill="#B9770E"/>
+    <circle cx="112" cy="40" r="2.5" fill="#B9770E"/>
+    <circle cx="65" cy="85" r="3" fill="#9C640C"/>
+    <circle cx="82" cy="92" r="2.5" fill="#9C640C"/>
+    <circle cx="118" cy="74" r="3" fill="#B9770E"/>
+  </g>
+  <!-- Spicy dipping sauce cup -->
+  <circle cx="275" cy="195" r="28" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="3"/>
+  <circle cx="275" cy="195" r="21" fill="#D91E2A"/>
+  <circle cx="269" cy="189" r="3" fill="#FF6B6B"/>
+  <circle cx="281" cy="199" r="2.5" fill="#FF6B6B"/>
+</svg>
